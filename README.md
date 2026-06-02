@@ -1,59 +1,66 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+🏗️ Laravel Blade Materiais Manager
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Um ecossistema de administração de materiais de construção robusto e dinâmico arquitetado com Laravel, Blade e Tailwind CSS. O sistema foi concebido com foco estrito em boas práticas de design MVC, proporcionando uma experiência de uso fluida na criação, leitura, atualização e exclusão de itens (CRUD), além de uma lógica inteligente para filtragem de categorias e monitoramento avançado de estoque.
 
-## About Laravel
+🛠️ Tecnologias Utilizadas
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Backend: Laravel 11 (PHP 8.2+)
+Frontend: Blade Templates & Tailwind CSS
+Banco de Dados: MySQL (XAMPP)
+Autenticação & UI: Componentes nativos do ecossistema Laravel Breeze
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+✨ Funcionalidades Principais
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+CRUD Completo de Materiais: Criação, listagem, edição e exclusão de insumos em tempo real.
+Upload Inteligente de Imagens: Suporte a arquivos de mídia com sistema de preview dinâmico diretamente na interface.
+Controle Estatístico de Estoque: Algoritmo integrado para monitoramento de quantidades com alertas visuais automatizados de "Estoque Baixo" quando o saldo for menor que 5 unidades.
+Gerenciamento de Atributos Flexíveis: Suporte nativo para tratamento de campos nulos em dimensões e cores, garantindo integridade visual no layout mesmo quando atributos opcionais forem omitidos.
 
-## Learning Laravel
+🚀 Guia de Instalação e Execução (Ambiente Windows)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Siga a sequência de comandos abaixo no terminal do seu computador para clonar, configurar e colocar a aplicação para rodar imediatamente.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+📋 Pré-requisitos
 
-## Laravel Sponsors
+Antes de começar, certifique-se de que tem instalado na sua máquina:
+Git (Para clonar o projeto)
+PHP (>= 8.2) e Composer
+Node.js & NPM
+XAMPP (Com MySQL ativo)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+💻 Passo a Passo Sequencial no Terminal
 
-### Premium Partners
+Execute os comandos abaixo, um por um, dentro do seu terminal de preferência:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 1. Clone o repositório para a sua máquina
+git clone https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO
 
-## Contributing
+# 2. Acesse a pasta do projeto que foi criada
+cd NOME-DO-REPOSITORIO
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 3. Instale as dependências de pacotes do PHP/Laravel
+composer install
 
-## Code of Conduct
+# 4. Instale as dependências do Frontend (Tailwind CSS, Vite, etc.)
+npm install
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 5. Crie o arquivo de configuração do ambiente (.env)
+copy .env.example .env
 
-## Security Vulnerabilities
+# 6. Gere a chave única de segurança do Laravel
+php artisan key:generate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 7. (Opcional) Liberação de permissão do Windows para scripts caso o NPM bloqueie
+Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
 
-## License
+# 8. Rode as migrations para estruturar as tabelas limpas de materiais e categorias
+php artisan migrate:fresh
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# 9. Crie o link do Storage (Passo obrigatório para que as imagens fiquem visíveis na tela)
+php artisan storage:link
+
+# 10. Inicialize o compilador do Tailwind CSS (Deixe este terminal aberto rodando)
+npm run build
+
+# 11. Ligue o servidor local do PHP/Laravel
+php artisan serve
